@@ -1,9 +1,12 @@
 package tp03;
+import java.time.LocalDate;
 
 class UseLocalDate{
-    LocalDate date = LocalDate.of(2023, 2, 17);
+    public static LocalDate date = date.now();
     static String dateOfTheDay(){
-        date.getDayOfMonth()
-
+        return "On est le" + date.getDayOfMonth();
+    }
+    public static void main(String[] args){
+        System.out.println(dateOfTheDay());
     }
 }
