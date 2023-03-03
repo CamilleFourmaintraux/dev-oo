@@ -34,7 +34,7 @@ public class Person{
     }
 
     public String toString(){
-        return this.id+": "+this.name+" "+this.forename;
+        return this.id+" - "+this.name+" "+this.forename;
     }
 
     public boolean equals(Person other){

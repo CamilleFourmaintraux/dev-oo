@@ -30,6 +30,14 @@ public class Student{
         return this.grades;
     }
 
+	public toStringGrades(){
+		String chaine = "[";
+        	for(int i=0; i<this.grades.length; i+=1){
+            		chaine+=""+this.grades[i]+",";
+        	}
+        	return chaine+"]";
+	}
+
     public void setName(String newName){
         this.pers.setName(newName);
     }
@@ -43,7 +51,7 @@ public class Student{
     }
 
     public String toString(){
-        return this.pers.toString()+" : "+this.grades.toString();
+        return this.pers.toString()+" - "+this.toStringGrades();
     }
 
     public boolean equals(Student other){

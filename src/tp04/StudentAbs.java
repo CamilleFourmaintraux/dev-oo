@@ -26,6 +26,10 @@ public class StudentAbs{
         return this.etu.getGrades();
     }
 
+    public Student getStudent(){
+        return this.etu;
+    }
+
     public void setName(String newName){
         this.etu.setName(newName);
     }
