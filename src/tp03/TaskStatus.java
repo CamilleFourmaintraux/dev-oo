@@ -1,0 +1,3 @@
+public enum TaskStatus {
+    TODO,ONGOING,DELAYED,FINISHED
+}
