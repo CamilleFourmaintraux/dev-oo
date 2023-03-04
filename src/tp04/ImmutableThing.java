@@ -25,6 +25,6 @@ public class ImmutableThing{
     }
 
     public ImmutableThing secure(Thing aThing){
-        return new ImmutableThing(aThing.getNumber(),aThing.getRef(),aThing.getDate(),aThing.getOrigin(),aThing.getNumbers())
+        return new ImmutableThing(aThing.getNumber(),aThing.getRef(),aThing.getDate(),aThing.getOrigin(),aThing.getNumbers());
     }
 }
