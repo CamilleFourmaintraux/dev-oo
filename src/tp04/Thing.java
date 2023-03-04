@@ -1,11 +1,8 @@
 package tp04;
 
-public class Thing{
-    private int number;
-    private String ref;
-    private String date; //Pas encore compris le fonctionnement de localDate :/
-    private int[] numbers;
-    private Point origin;
+public class Point{
+    private double x;
+    private double y;
 
     public Point(double x, double y){
         this.x=x;
