@@ -1,32 +1,39 @@
 package tp03;
 import java.time.LocalDate;
-//import java.util.Keyboard;
+import java.util.Scanner;
 
 public class UseLocalDate{
-    //static LocalDate 	of(int year, int month, int dayOfMonth)
-    //Obtains an instance of LocalDate from a year, month and day.
-
-    public static String dateOfTheDay(){
-        return "Today's date is " + LocalDate.now();
+    static String dateOfTheDay(){
+        LocalDate date = LocalDate.now();
+        return ("Today's date is "+date+".");
     }
 
-    /*public static LocalDate inputDay(){
-        int year;
-        int month;
-        int day;
-        do{
-            year = Keyboard.readInt();
-        }while(year<0);
-        return LocalDate.of(year,month,day);
-    }*/
-    /*
-    public static LocalDate date = now();
-    static String dateOfTheDay(){
-        return "On est le" + date.getDayOfMonth();
-    }*/
+    static LocalDate inputDate(){
+        Scanner keyboard = new Scanner(System.in);
+        int an=-1,mois=-1,jour=-1;
+        while (an<0){
+            System.out.println("Enter a year :");
+            an = keyboard.nextInt();
+        }
+        while (mois<1 || mois>12){
+            System.out.println("Enter a month :");
+            mois = keyboard.nextInt();
+        }
+        while (jour<1 || jour>31){
+            System.out.println("Enter a day :");
+            jour = keyboard.nextInt();
+        }
+        LocalDate date = LocalDate.of(an,mois,jour);
+        return date;
+    }
+
+    static String diffDate(){
+        LocalDate date1 = LocalDate.inputDate();
+        LocalDate date2 = LocalDate.inputDate();
+    }
+    
     public static void main(String[] args){
         //System.out.println(dateOfTheDay());
-        UseLocalDate test = new UseLocalDate();
-        //System.out.println(test.inputDay()); 
+        System.out.println(inputDate());
     }
 }
