@@ -5,14 +5,14 @@ public class Library{
     private ArrayList<Book> catalog;
 
     public Library(){
-        catalog = new ArrayList<Book>();
+        this.catalog = new ArrayList<Book>();
     }
 
-    ArrayList<Book> getCatalog(){
+    public ArrayList<Book> getCatalog(){
         return this.catalog;
     }
 
-    Book getBook(String code){
+    public Book getBook(String code){
         for(int i=0; i<catalog.size(); i+=1){
             if (catalog.get(i).getCode().equals(code)){
                 return catalog.get(i);
@@ -21,28 +21,29 @@ public class Library{
         return null;
     }
     
-    boolean addBook(Book b){
+    public boolean addBook(Book b){
         return catalog.add(b);
     }
 
-    boolean removeBook(String aCode){
+    public boolean removeBook(String aCode){
         for(int i=0; i<catalog.size(); i+=1){
             if (catalog.get(i).getCode().equals(aCode)){
-                return catalog.remove(i);
+                catalog.remove(i);
+                return true;
             }
         }
         return false;
     }
 
-    boolean removeBook(Book b){
+    public boolean removeBook(Book b){
         return catalog.remove(b);
     }
 
-    String toString(){
-        String chaine;
+    public String toStringLibrary(){
+        String chaine="Display of the library: \n";
         for(int i=0; i<catalog.size(); i+=1){
             chaine+=catalog.get(i).toString();
-            chaine+="\n";
+            chaine+=",\n";
         }
         return chaine;
     }
