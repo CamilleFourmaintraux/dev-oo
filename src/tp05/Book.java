@@ -13,6 +13,7 @@ public class Book{
         this.title=title;
         this.author=author;
         this.publicationYear=publicationYear;
+        this.borrower=-1;
     }
 
     //Renvoie le code du livre
@@ -50,12 +51,30 @@ public class Book{
     
     //Converit un livre en String
     public String toString(){
-        return "Book ("+this.code+":"+this.title+"->"+this.author+","+this.publicationYear+")";
+        return "Book ("+this.code+":"+this.title+"->"+this.author+","+this.publicationYear+"),emprunt n°"+this.borrower;
     }
 
-    /*public boolean borrow(int borrower){
+    public boolean borrow(int borrower){
+        if (this.isAvailable()){
+            this.borrower=borrower;
+            return true;
+        }else{
+            return false;
+        }
+    }
 
-    }*/
+    public boolean giveBack(){
+        if (this.isAvailable()){
+            return false;
+        }else{
+            this.borrower=-1;
+            return true;
+        }
+    }
+
+    public boolean isAvailable(){
+        return this.borrower==-1;
+    }
 
 }
  

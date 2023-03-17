@@ -25,6 +25,10 @@ public class Library{
         return catalog.add(b);
     }
 
+    public boolean addComicBook(ComicBook bd){
+        return catalog.add(bd);
+    }
+
     public boolean removeBook(String aCode){
         for(int i=0; i<catalog.size(); i+=1){
             if (catalog.get(i).getCode().equals(aCode)){
