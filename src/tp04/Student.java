@@ -1,5 +1,5 @@
 package tp04;
-import tpOO.tp04.Person;
+import tp04.Person;
 
 public class Student{
     private Person pers;
@@ -26,11 +26,11 @@ public class Student{
         return this.pers.getForename();
     }
 
-    public void getGrades(double grades[]){
+    public double[] getGrades(){
         return this.grades;
     }
 
-	public toStringGrades(){
+	public String toStringGrades(){
 		String chaine = "[";
         	for(int i=0; i<this.grades.length; i+=1){
             		chaine+=""+this.grades[i]+",";
@@ -47,7 +47,7 @@ public class Student{
     }
 
     public void setGrades(double grades[]){
-        this.grades=grades[];
+        this.grades=grades;
     }
 
     public String toString(){
@@ -68,7 +68,7 @@ public class Student{
 
     public double getAverage(){
         double compteur=0;
-        for (int i=0; i<this.grades.length; i==1){
+        for (int i=0; i<this.grades.length; ++i){
             compteur+=this.grades[i];
         }
         return compteur/this.grades.length;
@@ -76,7 +76,7 @@ public class Student{
 
     public void addGrade(double aGrade){
         double[] temp = new double[this.grades.length+1];
-        for (int i=0; i<this.grades.length; i==1){
+        for (int i=0; i<this.grades.length; ++i){
             temp[i]=this.grades[i];
         }
         temp[temp.length-1]=aGrade;

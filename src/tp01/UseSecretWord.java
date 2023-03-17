@@ -1,3 +1,5 @@
+package tp01;
+
 import util.SecretWord;
 class UseSecretWord{
     public static void main(String[] args) {

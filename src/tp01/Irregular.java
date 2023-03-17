@@ -1,3 +1,5 @@
+package tp01;
+
 import  java.util.Random;
 class Irregular{
     private static final Random RAND = new Random();
@@ -64,9 +66,9 @@ class Irregular{
     }
 
     boolean existCommon(){
-        for(int cpt=0, cpt<10, cpt+=1){
-            if (tab.isCommon(cpt)==true){
-                return true
+        for(int cpt=0; cpt<10; ++cpt){
+            if (isCommon(cpt)){
+                return true;
             }
         }
         return false;

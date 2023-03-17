@@ -28,8 +28,10 @@ public class UseLocalDate{
     }
 
     static String diffDate(){
-        LocalDate date1 = LocalDate.inputDate();
-        LocalDate date2 = LocalDate.inputDate();
+        // TODO Fix this  
+    	//LocalDate date1 = LocalDate.inputDate();
+        //LocalDate date2 = LocalDate.inputDate();
+    	return null;
     }
     
     public static void main(String[] args){

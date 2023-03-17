@@ -1,3 +1,5 @@
+package tp02;
+
 class DicePlayer{
     private String name;
     private int totalValue=0;

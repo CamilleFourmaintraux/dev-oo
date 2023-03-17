@@ -17,7 +17,8 @@ public class UseToDoList{
         System.out.println(Alice.isOverwhelmed());
         System.out.println(Alice.toString());
         System.out.println(Bruno.toString());
-        Alice.sickDays(Bruno);
+        // TODO Fix this
+        //Alice.sickDays(Bruno);
         System.out.println(Alice.toString());
         System.out.println(Bruno.toString());
     }

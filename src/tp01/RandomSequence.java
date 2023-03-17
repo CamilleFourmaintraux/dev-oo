@@ -1,3 +1,5 @@
+package tp01;
+
 import  java.util.Random;
 class RandomSequence {
     public static void main(String[] args) {

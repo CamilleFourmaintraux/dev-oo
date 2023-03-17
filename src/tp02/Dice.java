@@ -1,3 +1,5 @@
+package tp02;
+
 //Ecrit le 03/02/23 par Camille.
 import  java.util.Random;
 

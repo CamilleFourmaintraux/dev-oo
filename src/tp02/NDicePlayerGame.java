@@ -1,3 +1,5 @@
+package tp02;
+
 class NDicePlayerGame{
     private static DicePlayer[] plateau;
     private static Dice dice6 = new Dice(6);

@@ -1,3 +1,5 @@
+package tp02;
+
 class TwoDicePlayerGame{
     private static DicePlayer playerOne = new DicePlayer("Camille");
     private static DicePlayer playerTwo = new DicePlayer("Alice");

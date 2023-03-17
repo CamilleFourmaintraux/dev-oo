@@ -1,11 +1,10 @@
 package tp04;
-import tpOO.tp04.Student;
 
 public class StudentAbs{
     private Student etu;
     private int nbrAbs;
 
-    private StudentAbs(Student etu, int nbrAbs){ //inutile si on souhaite encapsuler person; car dans ce cas on ne veut plus voir apparaitre person dans les paramètres.
+    StudentAbs(Student etu, int nbrAbs){ //inutile si on souhaite encapsuler person; car dans ce cas on ne veut plus voir apparaitre person dans les paramètres.
         this.etu=etu;
         this.nbrAbs=nbrAbs;
     }
@@ -22,7 +21,7 @@ public class StudentAbs{
         return this.etu.getForename();
     }
 
-    public String getGrades(){
+    public double[] getGrades(){
         return this.etu.getGrades();
     }
 
@@ -46,19 +45,26 @@ public class StudentAbs{
         return this.etu.toString()+" - Nombre d'absences : "+this.nbrAbs;
     }
 
-    public boolean equals(Student other){
-        if(other==null){
-            return false;
-        } else if (this==other){
-            return true;
-        } else if(this.etu.equals(other.etu) && this.nbrAbs==other.nbrAbs){
-            return true;
-        } else {
-            return false;
-        }
-    }
+    @Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		StudentAbs other = (StudentAbs) obj;
+		if (etu == null) {
+			if (other.etu != null)
+				return false;
+		} else if (!etu.equals(other.etu))
+			return false;
+		if (nbrAbs != other.nbrAbs)
+			return false;
+		return true;
+	}
 
-    public boolean warning(int thesholdAbs, double thresholdAvg){
+	public boolean warning(int thesholdAbs, double thresholdAvg){
         return (this.nbrAbs>thesholdAbs && this.etu.getAverage()<thresholdAvg);
     }
 
