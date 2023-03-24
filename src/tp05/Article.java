@@ -5,7 +5,7 @@ public class Article{
     private String label;
     private final double PURCHASE_PRICE;
     private double salePrice;
-    private final double DEFAULT_MARGIN;
+    private final double DEFAULT_MARGIN; //BUG AVEC LA CONSTANTE:
 
     public Article(String idRef, String label, double purchasePrice, double salePrice){
         this.idRef=idRef;
