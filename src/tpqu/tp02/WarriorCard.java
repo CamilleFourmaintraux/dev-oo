@@ -1,4 +1,4 @@
-package tpQU.tp02;
+package tpqu.tp02;
 
 /** Classe <strong> WarriorCard </strong>, pour le tp02 de R2.03 Qualité de développement
 caractérisé par 3 attributs privées : String name, int strength, int agility. Sert à créer des "WarriorCards"

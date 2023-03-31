@@ -1,4 +1,4 @@
-package tpQU.tp02;
+package tpqu.tp02;
 import java.time.LocalDate;
 import tp03.ToDoList;
 

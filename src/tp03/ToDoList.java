@@ -1,22 +1,38 @@
 package tp03;
 import java.time.LocalDate;
 
-public class ToDoList{
-    private Task[] chores;
+/**
+* Liste de tâches
+*/
+public class ToDoList{ // classe
+    private TaskInstance[] chores; // attribut
+/**
+* Liste de tâches
+*/
 
-    public ToDoList(){
-        this.chores = new Task[5];
+    /**
+    * Liste de tâches
+    */
+    public ToDoList(){ //constructeur
+        this.chores = new TaskInstance[5];
     }
+    /**
+    * Liste de tâches
+    */
 
-    public void enlarge(){
-        Task[] temp = new Task[this.chores.length+5];
+    public void enlarge(){//méthode
+        final TaskInstance[] listeAGRANDIE = new TaskInstance[this.chores.length+5];
         for (int i=0; i<this.chores.length;i+=1){
-            temp[i]=chores[i];
+            listeAGRANDIE[i]=chores[i];
         }
-        this.chores=temp;
+        this.chores=LISTEAGRANDIE;
     }
+    /**
+    * Liste de tâches
+    */
 
-    public String toString(){
+    @Override
+    public String toString(){//méthode
         String chaine = "Liste des tâches :\n";
         chaine+="----------------------------";
         for (int i=0;i<this.chores.length;i+=1){
@@ -26,28 +42,42 @@ public class ToDoList{
         chaine+="----------------------------";
         return chaine;
     }
+    /**
+    * Liste de tâches
+    */
 
-    public void addTask(Task aTask){
-        int i=0;
-        for (;i<this.chores.length||this.chores[i]!=null;i+=1);
-        if(i<this.chores.length){
-            this.chores[i]=aTask;
+    public void addTask(TaskInstance aTask){ //méthode
+        int temp;
+        for (int i=0;i<this.chores.length||this.chores[i]!=null;i+=1){
         }
+        temp=i
+            if(temp<this.chores.length){
+            this.chores[temp]=aTask;
+            }
     }
+    /**
+    * Liste de tâches
+    */
 
-    public void removeTask(Task aTask){
+    public void removeTask(TaskInstance aTask){//méthode
         int i=0;
         for (;i<this.chores.length||this.chores[i]!=aTask;i+=1);
         if(i<this.chores.length){
             this.chores[i]=null;
         }
     }
+    /**
+    * Liste de tâches
+    */
 
-    public void removeTask(int i){
+    public void removeTask(int i){//méthode
         this.chores[i]=null;
     }
+    /**
+    * Liste de tâches
+    */
 
-    public boolean isOverwhelmed(){
+    public boolean isOverwhelmed(){//méthode
         int i=0;
         for (;i<this.chores.length||this.chores[i]!=null;i+=1);
         if(i<this.chores.length){
@@ -56,8 +86,11 @@ public class ToDoList{
             return true;
         }
     }
+    /**
+    * Liste de tâches
+    */
 
-    public int getNbTask(){
+    public int getNbTask(){//méthode
         int compteur=0;
         for (int i=0; i<this.chores.length; i+=1){
             if(this.chores[i]!=null){
@@ -66,8 +99,11 @@ public class ToDoList{
         }
         return compteur;
     }
+    /**
+    * Liste de tâches
+    */
 
-    public void onSickLeave(int nbrDays){
+    public void onSickLeave(int nbrDays){//méthode
         for (int i=0; i<this.chores.length; i+=1){
             if(this.chores[i]!=null){
                 this.chores[i].delay(nbrDays);
@@ -75,8 +111,8 @@ public class ToDoList{
         }
     }
 
-    public Task[] dueTasks(){
-        Task[] due = new Task[this.chores.length];
+    public TaskInstance[] dueTasks(){//méthode
+        TaskInstance[] due = new TaskInstance[this.chores.length];
         for (int i=0; i<this.chores.length; i+=1){
             if(this.chores[i]!=null){
                 if(this.chores[i].getDealLine().equals(LocalDate.now())){
@@ -86,8 +122,11 @@ public class ToDoList{
         }
         return due;
     }
+    /**
+    * Liste de tâches
+    */
 
-    public void emergencySort(){
+    /*public void emergencySort(){
 
     }
     public void durationSort(){
@@ -95,5 +134,5 @@ public class ToDoList{
     }
     public void senioritySort(){
 
-    }
+    }*/
 }
