@@ -7,7 +7,7 @@ caractérisé par 2 attributs privées : String name, String forename
 */
 //* En cas de réclamation :
 //<a href="mailto:camille.fourmaintraux.etu@univ-lille.fr">Email de l'auteur</a>
-public class Person{
+public abstract class Person{
     /**
     * classe personne
     */
