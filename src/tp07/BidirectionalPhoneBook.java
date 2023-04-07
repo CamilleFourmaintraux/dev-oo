@@ -35,7 +35,7 @@ public class BidirectionalPhoneBook{
         return name2num.get(name);
     }
     public String getNameFromFiveDigits(String fiveDigits){
-        return num2name.get(fiveDigits);
+        return num2name.get(fiveDigits); //commentaire
     }
 
 
