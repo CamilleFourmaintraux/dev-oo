@@ -28,23 +28,30 @@ public class Shop {
     public void tidy(ArrayList<IProduct> aStock){
         int numEtagere=0;
         for(int i = 0 ; i < aStock.size(); i++){
-            while(!this.shelving.get(numEtagere).add(aStock.get(i)) || !(numEtagere>this.maxShelves)){
-                numEtagere+=1;
+            for(int u = 0 ; u < this.getShelf(numEtagere).getShelves().size(); u++){
+                if(this.getShelf(numEtagere).isRefrigerated() && !this.getShelf(numEtagere).isFull()){
+                    this.getShelf(numEtagere).getShelves().add(aStock.get(i));
+                }
             }
         }
+    }
+
+    public Shelf getShelf(int idShelf){
+        return this.shelving.get(idShelf);
     }
 
     public ArrayList<IProduct> closeBestBeforeDate(int nbDays){
         ArrayList<IProduct> soonPerished = new ArrayList<IProduct>();
         for(int numEtagere = 0 ; numEtagere < shelving.size(); numEtagere++){
-            if (this.shelving.get(numEtagere).isRefrigereted()){
-                for(int i = 0 ; i < this.shelving.get(numEtagere).getShelves().size(); i++){
-                    if (this.shelving.get(numEtagere).getShelves().get(i).isBefore(LocalDate.now().plusDays(nbDays))){
-                        soonPerished.add(this.shelving.get(numEtagere).getShelves().get(i));
+            if (this.getShelf(numEtagere).isRefrigerated()){
+                for(int i = 0 ; i < this.getShelf(numEtagere).getShelves().size(); i++){
+                    if (((Food)(this.getShelf(numEtagere).getShelves().get(i))).isBestBefore(LocalDate.now().plusDays(nbDays))){
+                        soonPerished.add(this.getShelf(numEtagere).getShelves().get(i));
                     }
                 }
             }
         }
+        return soonPerished;
     }
 }
  

@@ -28,7 +28,7 @@ public class Shelf {
         return this.shelves.isEmpty();
     }
 
-    public boolean isRefrigereted(){
+    public boolean isRefrigerated(){
         return this.refrigerated;
     }
 
@@ -37,7 +37,7 @@ public class Shelf {
     }
 
     public boolean add(IProduct p){
-        if(p.isPerishable() && this.isRefrigereted() || !p.isPerishable() && !this.isRefrigereted()){
+        if(p.isPerishable() && this.isRefrigerated() || !p.isPerishable() && !this.isRefrigerated()){
             if(this.isFull()){
                 shelves.add(p);
                 return true;
